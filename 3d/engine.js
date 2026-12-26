@@ -51,7 +51,7 @@ function start(i){if(L&&L.stop)L.stop();const d=defs[i],sv=store[d.id]||{};
  d.tasks.forEach((_,k)=>$('a'+k).value=sv.a?.[k]||'');shown='';$('msg').textContent='';table();ui();steps();if(has3d)scene3d(L)}
 let has3d=false,R=null,T;
 function boot(){T=window.THREE;$('tabs').innerHTML=defs.map((d,i)=>`<button data-l="${i+1}">${i+1}. ${d.tab}</button>`).join('');
- try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;has3d=true}catch{say('Бұл құрылғыда 3D графика ашылмады. Басқа браузерден көріңіз.')}
+ try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;has3d=true}catch{const n=document.createElement('p');n.id='no3d';n.textContent='Бұл браузерде 3D графика (WebGL) өшірулі. Браузер баптауынан қосыңыз немесе басқа браузерден ашыңыз.';n.style.cssText='position:absolute;inset:0;margin:auto;height:max-content;max-width:34ch;padding:0 16px;text-align:center;color:#f3f1e6';$('cv').parentNode.appendChild(n)}
  bind();pointer();route()}
 // ---- pointer handling on the canvas (one set of listeners, current lab)
 function pointer(){const cv=$('cv'),ptr=new Map();let drag=null,pinch=0;
