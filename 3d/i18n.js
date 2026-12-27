@@ -450,7 +450,6 @@ const DICT={"← Екі өлшемді зертханалар":["← Двуме�
 "Спектрометр":["Спектрометр","Spectrometer"],
 "Спектр жазғыш":["Самописец спектра","Spectrum recorder"],
 "Спектрлік түтікті жағады. Сутек қысымы 100–400 Па болуы керек.":["Зажигает спектральную трубку. Давление водорода должно быть 100–400 Па.","Lights the spectral tube. The hydrogen pressure must be 100–400 Pa."],
-"Жоғары кернеу көзінің тұрақтандырылған тогы, 3–20 мА.":["Стабилизированный ток высоковольтного источника, 3–20 мА.","Stabilised current of the high-voltage supply, 3–20 mA."],
 "Детектор бұрышы":["Угол детектора","Detector angle"],
 "Детекторды тор айналасында бұрады, −28…+28°. Бір басу 0,02°, қос белгі 0,2°.":["Поворачивает детектор вокруг решётки, −28…+28°. Одно нажатие 0,02°, двойной знак 0,2°.","Turns the detector about the grating, −28…+28°. One press is 0.02°, the double sign 0.2°."],
 "Детектор сигналы":["Сигнал детектора","Detector signal"],
@@ -493,7 +492,6 @@ const DICT={"← Екі өлшемді зертханалар":["← Двуме�
 "Сіздің kT, эВ":["Ваше kT, эВ","Your kT, eV"],
 "Қазіргі баптауда kT = {0} эВ.":["При текущих настройках kT = {0} эВ.","At the present settings kT = {0} eV."],
 "Толқын ұзындықтары, статистикалық салмақтар және ауысу ықтималдықтары NIST дерекқорынан алынған. Деңгейлердің толтырылуы Больцман үлестіріміне бағынады деп алынған. Қозу температурасының токқа және қысымға тәуелділігі шартты: 0,40–0,49 эВ аралығы сутек разрядындағы Бальмер сызықтарынан өлшенген 0,42–0,47 эВ мәндеріне сәйкес таңдалған (WDS'12 Proceedings, Part II, 105–110). Нақты төмен қысымды плазма тепе-тең емес, сондықтан бұл шама электрон температурасына тең емес. Детектордың спектрлік сезгіштігі түзетілген, сызықтар арасындағы қателігі ±1,2 %. Сутек молекуласының спектрі әлсіз біркелкі фонмен алмастырылған. Сызықтың ені 0,16°, бұрыш шкаласының нөлдік ауытқуы 0,05–0,17°.":["Длины волн, статистические веса и вероятности переходов взяты из базы NIST. Принято, что заселённости уровней подчиняются распределению Больцмана. Зависимость температуры возбуждения от тока и давления условная: диапазон 0,40–0,49 эВ выбран по значениям 0,42–0,47 эВ, измеренным по линиям Бальмера в водородном разряде (WDS'12 Proceedings, Part II, 105–110). Реальная плазма низкого давления неравновесна, поэтому эта величина не равна температуре электронов. Спектральная чувствительность детектора скорректирована, погрешность между линиями ±1,2 %. Спектр молекулы водорода заменён слабым равномерным фоном. Ширина линии 0,16°, сдвиг нуля угловой шкалы 0,05–0,17°.","Wavelengths, statistical weights and transition probabilities come from the NIST database. The level populations are assumed to follow a Boltzmann distribution. The dependence of the excitation temperature on current and pressure is schematic: the 0.40–0.49 eV range was chosen to match values of 0.42–0.47 eV measured from Balmer lines in a hydrogen discharge (WDS'12 Proceedings, Part II, 105–110). A real low-pressure plasma is not in equilibrium, so this quantity is not the electron temperature. The detector's spectral response is corrected, with an error between lines of ±1.2 %. The spectrum of the hydrogen molecule is replaced by a weak uniform background. The line width is 0.16° and the zero offset of the angle scale 0.05–0.17°."],
-"Жоғары кернеу көзі, мА":["Источник высокого напряжения, мА","High-voltage supply, mA"],
 "Бұрыш":["Угол","Angle"],
 "Қорек":["Питание","Power"],
 "спектрлік түтіктің жоғарғы электроды":["верхний электрод спектральной трубки","top electrode of the spectral tube"],
@@ -508,7 +506,9 @@ const DICT={"← Екі өлшемді зертханалар":["← Двуме�
 "Жазғыш сигналы":["Сигнал самописца","Recorder signal"],
 "сигнал өлшегіш":["измеритель сигнала","signal meter"],
 "сигнал өлшегіштің шығысы":["выход измерителя сигнала","signal meter output"],
-"спектрлік түтік":["спектральная трубка","spectral tube"]};
+"спектрлік түтік":["спектральная трубка","spectral tube"],
+"Түтік арқылы өтетін ток, 3–20 мА. Қуат көзі токты тұрақты ұстайды, ал кернеуді өзі реттейді.":["Ток через трубку, 3–20 мА. Источник поддерживает ток постоянным, а напряжение регулирует сам.","Current through the tube, 3–20 mA. The supply keeps the current constant and adjusts the voltage by itself."],
+"Жоғары кернеу көзі, мА":["Источник высокого напряжения, мА","High-voltage supply, mA"]};
 const i18n=(k,a)=>{const s=LANG==='kk'?k:DICT[k]?.[LANG==='ru'?0:1]??k;return a?s.replace(/\{(\d)\}/g,(_,i)=>a[i]):s};
 // static page text and the language buttons
 function i18nPage(){document.documentElement.lang=LANG;document.title=i18n(document.title);
