@@ -2,13 +2,19 @@
 const Lab=(()=>{const DP=LANG==='en'?'.':',';
 const $=i=>document.getElementById(i),fx=(v,n)=>v.toFixed(n).replace('.',DP),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,'')),g=()=>Math.random()*2-1;
 const pstr=p=>p>=1000?fx(p/1000,1)+'·10³':p>=10?fx(p,0):p>=1?fx(p,1):fx(p,p>=.1?2:3);
-const defs=[],KEY='plasma3d:v1';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const defs=[],KEY='plasma3d:v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};const o=JSON.parse(localStorage.getItem('plasma3d:v1'));if(o&&o.l1&&!store.l1)store.l1=o.l1}catch{} // labs 2-5 changed physics in v2: old rows would not match
+
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 let L=null,mT;
 const say=t=>{$('msg').textContent=t;clearTimeout(mT);mT=setTimeout(()=>$('msg').textContent='',6500)};
 // ---- vacuum model: pump 1.1 l/s, volume 2 l
 const vacuum=(S,dt)=>{const q=(S.valve<=.01?.003:Math.pow(10,-2+6*S.valve))*(1-S.p/1.013e5);if(S.pump){const pe=.02+q*1.8;S.p=pe+(S.p-pe)*Math.exp(-dt/1.8)}else S.p=Math.min(1.013e5,S.p+q*dt)};
 const VC=gas=>({pump:{n:i18n("Форвакуум сорғысы"),d:i18n("Ауаны сорады. Қосқышты басыңыз."),t:1,v:'vac'},valve:{n:gas+i18n(" краны"),d:i18n("Ашсаңыз, қысым артады. Қысымды дәл келтіруге арналған."),min:0,max:1,st:.01,r:v=>Math.round(v*100)+' %',v:'vac'},gauge:{n:i18n("Вакуумметр"),d:i18n("Логарифмдік шкала, Па. Тек көрсетеді."),ro:1,r:()=>pstr(L.rd.p)+i18n(" Па"),v:'vac'}});
+// ---- hot-cathode argon discharge in the 16 x 34 cm chamber (global ion balance)
+// I/e electrons per second, energy eU, each makes P*U/30 ion pairs; ions leave through the wall at the Bohm speed:
+// n = I*P*(U/30) / (e*cs*Aeff), Aeff = 2*pi*R^2*hl + 2*pi*R*l*hR (Lieberman & Lichtenberg)
+const HOT={UI:30,n(I,U,p,Te){const R=.08,l=.34,ng=p/(1.380649e-23*300),P=1-Math.exp(-l*ng*2.6e-20),li=1/(ng*1e-18),A=2*Math.PI*R*(R*.86/Math.sqrt(3+l/(2*li))+l*.8/Math.sqrt(4+R/li));return I*P*U/30/(1.602176634e-19*Math.sqrt(1.602176634e-19*Te/(39.948*1.66053907e-27))*A)},
+ Ua:()=>({n:i18n("Разряд кернеуі"),d:i18n("Катодтан шыққан электрондарды үдетеді, 0–120 В. 30 В-тан төменде разряд жанбайды."),min:0,max:120,st:1,r:(v,L)=>fx(L.rd.Ua||0,0)+i18n(" В"),v:'sup'}),low:L=>L.S.Ua<30?i18n("Кернеу аз: қыздырылған катодта да разряд шамамен 30 В-тан жанады."):'',watch(L){const S=L.S;if(S.dis&&S.Ua<30&&L.lit)L.say(HOT.low(L));L.lit=S.dis&&S.Ua>=30;L.rd.Ua=S.Ua*L.err.Ua*(S.Ua?L.jit():1);L.disp.Ua(fx(L.rd.Ua,0))}};
 const LIGHT={n:i18n("Бөлме жарығы"),d:i18n("Жарқылды қараңғыда бақылау оңай."),t:1,v:'tube'};
 // ---- control logic
 function setV(k,v){const c=L.C[k];L.S[k]=clamp(Math.round(v/c.st)*c.st,c.min,c.max);L.dirty=true}
@@ -88,7 +94,7 @@ const lever=(k,x,y,z,par)=>{add(cyl(.09,.05,24),mat.st,x,y,z+.02,par).rotation.x
 const pipe=(pts,r,m,par=sc)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),false,'catmullrom',.18),90,r,16),m,0,0,0,par);
 // stack of instruments on the right; u: {k,n,c,knob,lever:[key,label],h}
 const stack=(units,y0=0)=>{const G0=new T.Group();G0.position.set(4.75,YB,.2);G0.rotation.y=-.2;sc.add(G0);let y=y0+.11;units.forEach((u,i)=>{const G=new T.Group();G.position.set(0,y+.57,0);y+=1.24;G0.add(G);add(box(3,1.14,1.9),i%2?mat.gr:mat.en,0,0,0,G);add(box(2.84,.98,.05),mat.en,0,0,.96,G).castShadow=false;const z=1;
-  label(u.n,1.9,.17,-.4,.37,z,G,.78);L.disp[u.k]=display(1.2,.42,-.67,-.02,z+.01,G,u.c||'#ff6a4a');if(u.knob)knob(u.knob,.25,.98,-.02,z,G);for(const q of[-1.2,-.95])add(cyl(.045,.12,18),q<-1?mat.red:mat.dk,q,-.37,z+.05,G).rotation.x=X90;
+  label(u.n,1.9,.17,-.4,.37,z,G,.78);if(u.two){L.disp.Ua=display(.56,.36,-1.04,-.02,z+.01,G,'#ff6a4a');L.disp[u.k]=display(.56,.36,-.36,-.02,z+.01,G,'#ffd25a');[['Ua',i18n("В"),.23],[u.k,u.two,-.27]].forEach(([k,n,y])=>{knob(k,.13,1.18,y,z,G);label(n,.3,.13,.83,y,z,G,.85)})}else L.disp[u.k]=display(1.2,.42,-.67,-.02,z+.01,G,u.c||'#ff6a4a');if(u.knob)knob(u.knob,.25,.98,-.02,z,G);for(const q of[-1.2,-.95])add(cyl(.045,.12,18),q<-1?mat.red:mat.dk,q,-.37,z+.05,G).rotation.x=X90;
   if(u.lever){lever(u.lever[0],.27,-.1,z,G);label(u.lever[1],.56,.12,.36,.17,z,G,.8)}for(const q of[-1.25,1.25])add(cyl(.09,.08,16),mat.rb,q,-.6,.6,G)});G0.updateMatrixWorld();x.rack={G:G0,y0};return G0};
 const vac=new T.Group();
 const vacSys=(band,end,gas)=>{vac.position.set(-4.9,YB,.1);vac.rotation.y=.2;sc.add(vac);add(box(2.5,.16,1.3),mat.dk,.1,.12,0,vac);add(box(.95,1.15,1.05),mat.gr,-.55,.77,0,vac);add(cyl(.46,1.25,44),mat.en,.62,.72,0,vac).rotation.z=X90;for(let i=0;i<9;i++)add(new T.TorusGeometry(.47,.018,8,44),mat.st,.2+i*.1,.72,0,vac).rotation.y=X90;add(cyl(.48,.16,44),mat.dk,1.3,.72,0,vac).rotation.z=X90;
@@ -132,8 +138,10 @@ const tint=(geo,c)=>{const n=geo.attributes.position.count,a=new Float32Array(n*
 // horizontal glass discharge chamber with flanges, 1 unit = 10 cm
 const chamber=(len=3.4,r=.8)=>{const c=new T.Group();sc.add(c);const b=new T.Mesh(new T.CylinderGeometry(r,r,len,64,1,true),gm);b.rotation.z=X90;b.renderOrder=6;c.add(b);for(const s of[-1,1]){add(cyl(r+.16,.14,56),mat.st,s*(len/2+.05),0,0,c).rotation.z=X90;for(let i=0;i<8;i++){const q=i/8*6.2832;add(cyl(.04,.2,6),mat.dk,s*(len/2+.05),Math.cos(q)*(r+.08),Math.sin(q)*(r+.08),c).rotation.z=X90}add(box(.16,-YB-r-.1,1),mat.dk,s*(len/2+.05),(YB-r)/2-.03,0,c);add(box(.7,.12,1.3),mat.dk,s*(len/2+.05),YB+.07,0,c)}return c};
 const plasma=(len,r,c,par=sc)=>[1,.72,.42].map(q=>{const geo=tint(new T.CapsuleGeometry(r*q,Math.max(.01,len-2*r*q),10,40),c),m=new T.Mesh(geo,soft(1.5));m.rotation.z=X90;m.renderOrder=3;par.add(m);return m});
+// heated cathode filament, glows while the discharge supply is on
+const filament=(X,y,z,par=sc)=>{const m=new T.MeshStandardMaterial({color:0x4a4a46,emissive:0xff8a3a,emissiveIntensity:0,roughness:.6}),P=[];for(let i=0;i<=90;i++){const a=i/90*Math.PI*10;P.push(new T.Vector3(X+Math.cos(a)*.035,y-.2+i/90*.4,z+Math.sin(a)*.035))}add(new T.TubeGeometry(new T.CatmullRomCurve3(P),180,.009,6),m,0,0,0,par).castShadow=false;let h=0;return(on,dt)=>{h+=((on?1:0)-h)*(1-Math.exp(-dt*1.6));m.emissiveIntensity=h*3.5}};
 const ruler=(L0,step,x,y,z,par=sc,mm)=>{const n=Math.round(L0/step),t=tex(1500,120,(c,W,H)=>{c.fillStyle='#f7f3e2';c.fillRect(0,0,W,H);c.fillStyle=c.strokeStyle='#1c1d1a';for(let i=0;i<=n;i++){const X=i/n*W,h=i%10===0?46:i%5===0?32:18;c.lineWidth=i%10===0?3:1.6;c.beginPath();c.moveTo(X,0);c.lineTo(X,h);c.stroke();if(i%10===0&&i<n){c.font=`600 40px ${FN}`;c.textAlign=i?'center':'left';c.fillText(mm?i:i/10,X+(i?0:4),96)}}});const m=new T.Mesh(new T.PlaneGeometry(L0,.12),new T.MeshStandardMaterial({map:t.t,roughness:.7,side:2}));m.position.set(x+L0/2,y,z);par.add(m)};
-const x=L.x={T,sc,cam,M,mat,add,box,cyl,X90,YB,tex,label,hit,display,knob,lever,pipe,wires,mat2:c=>M(c),stack,vacSys,stopwatch,gm,soft,tint,chamber,plasma,ruler,glow,picks,spin,plane:new T.Plane(new T.Vector3(0,0,1),0),rc:new T.Raycaster(),S,L,FN};
+const x=L.x={T,sc,cam,M,mat,add,box,cyl,X90,YB,tex,label,hit,display,knob,lever,pipe,wires,mat2:c=>M(c),stack,vacSys,stopwatch,gm,soft,tint,chamber,plasma,ruler,filament,glow,picks,spin,plane:new T.Plane(new T.Vector3(0,0,1),0),rc:new T.Raycaster(),S,L,FN};
 const lp=new T.Group();lp.position.set(2.35,2.35,-4.9);sc.add(lp);add(box(.7,.7,.12),mat.en,0,0,0,lp);const lk=add(box(.3,.42,.1),mat.wh,0,0,.1,lp);hit('light',1.1,1.1,.5,0,0,.2,lp);
 const V={all:{t:[0,-.35,0],w:13.6,h:6.6,a:0,e:.13},vac:{t:[-4.1,-.95,.2],w:4.6,h:4.9,a:.1,e:.12},tube:{t:[.06,0,0],w:2.15,h:2.2,a:0,e:.02},sup:{t:[4.75,-.65,.6],w:3.7,h:4.2,a:-.2,e:.05},...L.d.views};
 const Cx={t:new T.Vector3(),d:12,a:0,e:.1},G=x.G={t:new T.Vector3(),d:12,a:0,e:.1},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let vn='all';
@@ -153,4 +161,4 @@ function frame(now){if(!live)return;requestAnimationFrame(frame);const dt=Math.m
 L.stop=()=>{live=false;ro.disconnect();sc.traverse(o=>{o.geometry?.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())});trash.forEach(t=>t.dispose())};
 size();L.view('all');Cx.t.copy(G.t);for(const q of['d','a','e'])Cx[q]=G[q];requestAnimationFrame(frame);
 if(location.protocol==='file:')window.__lab={L,G,scr:k=>{const m=picks.find(o=>o.userData.k===k),v=m.getWorldPosition(new T.Vector3()).project(cam),r=cv.getBoundingClientRect();return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]}}}
-return{add:d=>defs.push(d),boot,fx,clamp,g,pstr,VC,LIGHT}})();
+return{HOT,add:d=>defs.push(d),boot,fx,clamp,g,pstr,VC,LIGHT}})();
