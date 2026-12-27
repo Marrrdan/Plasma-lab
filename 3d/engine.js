@@ -2,7 +2,7 @@
 const Lab=(()=>{const DP=LANG==='en'?'.':',';
 const $=i=>document.getElementById(i),fx=(v,n)=>v.toFixed(n).replace('.',DP),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,'')),g=()=>Math.random()*2-1;
 const pstr=p=>p>=1000?fx(p/1000,1)+'·10³':p>=10?fx(p,0):p>=1?fx(p,1):fx(p,p>=.1?2:3);
-const defs=[],KEY='plasma3d:v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};const o=JSON.parse(localStorage.getItem('plasma3d:v1'));if(o&&o.l1&&!store.l1)store.l1=o.l1}catch{} // labs 2-5 changed physics in v2: old rows would not match
+const defs=[],KEY='plasma3d:v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{};const o=JSON.parse(localStorage.getItem('plasma3d:v1'));if(o&&o.l1&&!store.l1)store.l1=o.l1;if(!store.disc){delete store.l4;store.disc=1}}catch{} // labs 2-5 changed physics in v2: old rows would not match; lab 4 got a disc probe, so its wire-probe rows go too
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 let L=null,mT;

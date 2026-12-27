@@ -1,7 +1,7 @@
 {const{fx,clamp,g,pstr,VC,LIGHT,HOT}=Lab,TB=[.2,.5,1,2,5],KP=2*Math.PI*9.4e9*.12/(2*2.99792458e8*1.0961e18)*1e16*180/Math.PI;
 const TE=p=>1.8+2/(1+p),burn=S=>S.dis&&S.Id>=5&&S.Ua>=HOT.UI&&S.p>.15&&S.p<6,dens=S=>burn(S)?HOT.n(S.Id/1e3,S.Ua,S.p,TE(S.p)):0,fp=n=>8.9787*Math.sqrt(n);
 const hint=(L,N)=>{const r=N/L.rd.dt/(fp(L.rd.ph/KP*1e16)/1e9);if(r<.8||r>1.25)L.say(i18n("Жазылды, бірақ N күмәнді. A мен B арасындағы толық толқындарды экраннан қайта санаңыз."))};
-Lab.add({id:'l2',tab:i18n("Плазмалық тербеліс"),title:i18n("Плазмалық (Ленгмюр) тербелістер"),tubeName:i18n("Разряд"),supName:i18n("Осциллограф"),
+Lab.add({id:'l2',tab:i18n("Плазмалық тербеліс"),title:i18n("Плазмалық (Ленгмюр) тербелістер"),tubeName:i18n("Разряд"),pipeTo:i18n("разряд түтігі"),supName:i18n("Осциллограф"),
 views:{tube:{t:[0,0,0],w:4.2,h:3.2,a:0,e:.04},sup:{t:[4.75,-.35,.6],w:3.5,h:5.2,a:-.2,e:.04}},
 state:()=>({pump:false,valve:0,p:1.013e5,dis:false,Ua:0,Id:0,gen:false,tb:2,A:0,B:10,light:true}),errors:()=>({Ua:1+.01*g(),Id:1+.01*g(),ph:1+.02*g(),t:1+.008*g()}),
 controls:()=>({...VC(i18n("Аргон")),dis:{n:i18n("Разряд қосқышы"),d:i18n("Катодты қыздырып, разрядты қосады. Аргон қысымы 0,2–5 Па болуы керек."),t:1,v:'sup'},Ua:HOT.Ua(),Id:{n:i18n("Разряд тогы"),d:i18n("Катод эмиссиясының тогы. Артса, электрон тығыздығы артады, 0–150 мА."),min:0,max:150,st:1,r:(v,L)=>fx(L.rd.Id||0,0)+i18n(" мА"),v:'sup'},
