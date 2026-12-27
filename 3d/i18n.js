@@ -1,6 +1,7 @@
 // Interface languages. Kazakh is the source text; each entry is "kk":["ru","en"].
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');const ok=v=>['kk','ru','en'].includes(v);try{if(ok(l))localStorage.setItem('plasmalab_lang',l);else l=localStorage.getItem('plasmalab_lang')}catch{}return ok(l)?l:'kk'})();
-const DICT={"Форвакуум сорғысы":["Форвакуумный насос","Roughing pump"],
+const DICT={"← Екі өлшемді зертханалар":["← Двумерные лаборатории","← 2D laboratories"],
+"Форвакуум сорғысы":["Форвакуумный насос","Roughing pump"],
 "Ауаны сорады. Қосқышты басыңыз.":["Откачивает воздух. Нажмите выключатель.","Pumps the air out. Press the switch."],
 " краны":[" – кран"," valve"],
 "Ашсаңыз, қысым артады. Қысымды дәл келтіруге арналған.":["Если открыть, давление растёт. Служит для точной установки давления.","Opening it raises the pressure. Use it to set the pressure precisely."],
