@@ -507,7 +507,8 @@ const DICT={"← Екі өлшемді зертханалар":["← Двуме�
 "гониометр осіндегі датчик":["датчик на оси гониометра","sensor on the goniometer axis"],
 "Жазғыш сигналы":["Сигнал самописца","Recorder signal"],
 "сигнал өлшегіш":["измеритель сигнала","signal meter"],
-"сигнал өлшегіштің шығысы":["выход измерителя сигнала","signal meter output"]};
+"сигнал өлшегіштің шығысы":["выход измерителя сигнала","signal meter output"],
+"спектрлік түтік":["спектральная трубка","spectral tube"]};
 const i18n=(k,a)=>{const s=LANG==='kk'?k:DICT[k]?.[LANG==='ru'?0:1]??k;return a?s.replace(/\{(\d)\}/g,(_,i)=>a[i]):s};
 // static page text and the language buttons
 function i18nPage(){document.documentElement.lang=LANG;document.title=i18n(document.title);
