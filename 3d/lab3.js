@@ -1,6 +1,6 @@
 {const{fx,clamp,g,pstr,VC,LIGHT,HOT}=Lab,a=.005,Z=10,XB=-.45,burn=S=>S.dis&&S.Id>=5&&S.Ua>=HOT.UI&&S.p>.04&&S.p<8,Te=S=>1.8+1.2/(1+S.p/.5),dens=S=>HOT.n(S.Id/1e6,S.Ua,S.p,Te(S)),lam=S=>7434*Math.sqrt(Te(S)/dens(S)),phi=S=>S.U0*a/S.r*(burn(S)?Math.exp(-(S.r-a)/lam(S)):1);
 const chg=L=>{const o=L.rows.filter(r=>r.U!=null).pop();if(o&&Math.abs(o.U/(L.rd.U0*1000)-1)>.02)L.say(i18n("Назар аударыңыз: шарик потенциалы алдыңғы жазбадан өзгеше. Екі ортаны салыстыру үшін бірдей болуы керек."))};
-Lab.add({id:'l3',tab:i18n("Дебай экрандалуы"),title:i18n("Дебай экрандалуы"),tubeName:i18n("Камера"),
+Lab.add({id:'l3',tab:i18n("Дебай экрандалуы"),title:i18n("Дебай экрандалуы"),rig:i18n("ПЛ")+"-3. "+i18n("Дебай экрандалуын зерттеу қондырғысы"),tubeName:i18n("Камера"),
 views:{tube:{t:[0,-.02,0],w:2.3,h:1.9,a:0,e:.03},sup:{t:[4.75,-.1,.6],w:3.6,h:5.5,a:-.2,e:.04}},
 state:()=>({pump:false,valve:0,p:1.013e5,dis:false,Ua:0,Id:0,U0:0,r:.03,light:true}),errors:()=>({Ua:1+.01*g(),ph:1+.01*g(),U0:1+.01*g(),Id:1+.01*g(),Te:1+.03*g()}),
 controls:()=>({...VC(i18n("Аргон")),dis:{n:i18n("Плазма көзі"),d:i18n("Катодты қыздырып, плазма жасайды. Аргон қысымы 0,05–5 Па болуы керек."),t:1,v:'sup'},Ua:HOT.Ua(),Id:{n:i18n("Разряд тогы"),d:i18n("Катод эмиссиясының тогы, 0–100 мкА. Өте аз ток сирек плазма береді, сондықтан λ_D үлкен болады."),min:0,max:100,st:1,r:(v,L)=>fx(L.rd.Id||0,0)+i18n(" мкА"),v:'sup'},

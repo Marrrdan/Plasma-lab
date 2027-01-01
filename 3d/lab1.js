@@ -3,7 +3,7 @@ function beam(S){if(S.warm<.35||S.U<25||S.p>2)return null;const v=Math.sqrt(2*QM
  for(let i=0;i<900&&t<=T;i++,t+=dt){let x,y;if(w>1e6){const vd=E/B,a=w*t;x=X0+vd*t+(-vd*Math.sin(a)+v*(1-Math.cos(a)))/w;y=(v*Math.sin(a)+vd*(1-Math.cos(a)))/w}else{x=X0;y=v*t+.5*QM*E*t*t}s+=Math.hypot(x-px,y-py);px=x;py=y;pts.push([x,y,Math.exp(-s/lam)]);
   if(Math.hypot(x,y)>RG){end='glass';break}if(Math.abs(y)>.069&&Math.abs(x)<.066){end='plate';break}if(s>4*lam)break}
  if(!end&&S.Ud===0&&w>1e6)end='closed';return{pts,end,bright:clamp((S.p/.12)**.6,0,1.15)*clamp(S.warm*1.2-.2,0,1)}}
-Lab.add({id:'l1',tab:i18n("Электрон шоғы"),title:i18n("Электрон шоғы магнит өрісінде"),
+Lab.add({id:'l1',tab:i18n("Электрон шоғы"),title:i18n("Электрон шоғы магнит өрісінде"),rig:i18n("ПЛ")+"-1. "+i18n("Электронның меншікті зарядын анықтау қондырғысы")+", "+i18n("ФКЛ сериялы оқу қондырғысының аналогы"),
 state:()=>({pump:false,valve:0,p:1.013e5,heat:false,warm:0,U:0,I:0,Ud:0,x:0,run:false,t:0,light:true}),
 errors:()=>({U:1+.015*g(),I:1+.01*g(),Ud:1+.015*g()}),
 controls:()=>({...VC(i18n("Ауа жіберу")),heat:{n:i18n("Катод қыздырғышы"),d:i18n("Тек 2 Па-дан төмен қысымда қосылады."),t:1,v:'sup'},

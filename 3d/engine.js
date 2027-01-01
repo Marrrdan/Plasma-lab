@@ -48,7 +48,7 @@ function steps(){let now=true;L.d.steps.forEach((s,i)=>{const li=$('steps').chil
 function route(){const m=location.hash.match(/^#lab([1-7])$/),i=m?+m[1]-1:0;if(!L||L.d!==defs[i])start(i)}
 function start(i){if(L&&L.stop)L.stop();const d=defs[i],sv=store[d.id]||{};
  L={d,S:d.state(),rd:{p:1e5},C:d.controls(),rows:sv.rows||[],ok:sv.ok||{},sel:'pump',dirty:true,disp:{},view(){},say};L.err=d.errors();L.err.p=1+.1*g();
- $('ttl').textContent=d.title;for(const b of $('tabs').children)b.classList.toggle('on',+b.dataset.l===i+1);
+ $('ttl').textContent=d.title;$('rig').textContent=d.rig;for(const b of $('tabs').children)b.classList.toggle('on',+b.dataset.l===i+1);
  $('views').innerHTML=Object.entries({all:i18n("Жалпы"),vac:i18n("Вакуум"),tube:d.tubeName||i18n("Түтік"),sup:d.supName||i18n("Қуат көздері"),wires:i18n("Сымдар")}).map(([k,n])=>`<button data-v="${k}">${n}</button>`).join('');
  $('chips').innerHTML=Object.entries(L.C).map(([k,c])=>`<button data-c="${k}">${c.n}</button>`).join('');$('chips').scrollLeft=0;
  $('steps').innerHTML=d.steps.map(s=>`<li><div>${s[0]}<span>${s[1]}</span></div></li>`).join('');$('note').innerHTML=d.note;

@@ -1,6 +1,15 @@
 // Interface languages. Kazakh is the source text; each entry is "kk":["ru","en"].
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');const ok=v=>['kk','ru','en'].includes(v);try{if(ok(l))localStorage.setItem('plasmalab_lang',l);else l=localStorage.getItem('plasmalab_lang')}catch{}return ok(l)?l:'kk'})();
-const DICT={"← Екі өлшемді зертханалар":["← Двумерные лаборатории","← 2D laboratories"],
+const DICT={"ПЛ":["ПЛ", "PL"],
+"ФКЛ сериялы оқу қондырғысының аналогы":["аналог учебной установки серии ФКЛ", "analogue of the FKL series of teaching apparatus"],
+"Электронның меншікті зарядын анықтау қондырғысы":["Установка для определения удельного заряда электрона", "Apparatus for the specific charge of the electron"],
+"Плазмалық тербелістерді зерттеу қондырғысы":["Установка для изучения плазменных колебаний", "Plasma oscillation apparatus"],
+"Дебай экрандалуын зерттеу қондырғысы":["Установка для изучения дебаевского экранирования", "Debye shielding apparatus"],
+"Плазманы Ленгмюр зондымен диагностикалау қондырғысы":["Установка для диагностики плазмы зондом Ленгмюра", "Langmuir probe plasma diagnostics apparatus"],
+"Газдың электрлік тесілуін зерттеу қондырғысы":["Установка для изучения электрического пробоя газа", "Gas breakdown apparatus"],
+"Газ разряды плазмасының электр өткізгіштігін анықтау қондырғысы":["Установка для определения электропроводности плазмы газового разряда", "Apparatus for the electrical conductivity of a gas discharge plasma"],
+"Сутек плазмасының спектрін зерттеу қондырғысы":["Установка для изучения спектра водородной плазмы", "Hydrogen plasma spectrum apparatus"],
+"← Екі өлшемді зертханалар":["← Двумерные лаборатории","← 2D laboratories"],
 "Форвакуум сорғысы":["Форвакуумный насос","Roughing pump"],
 "Ауаны сорады. Қосқышты басыңыз.":["Откачивает воздух. Нажмите выключатель.","Pumps the air out. Press the switch."],
 " краны":[" – кран"," valve"],
